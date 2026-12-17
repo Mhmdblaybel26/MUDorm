@@ -1,0 +1,19 @@
+# MU Dorm backend inside WAMP's www folder.
+#
+# Apache serves the whole www folder, so without this file anyone could open
+# http://localhost/MU-Dorm-Backend/.env or browse vendor/ and storage/.
+# Only public/ (Laravel's front door) may be reached; everything else is refused.
+#
+# In production the web server's document root points straight at public/,
+# and this file is not used.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?!public(/|$)) - [F,L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
